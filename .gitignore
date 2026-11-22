@@ -1,0 +1,6 @@
+.venv/
+/.venv
+__pycache__/
+runs/
+/bonus/README-setup-log.md
+/bonus/pi-setup/macs.txt

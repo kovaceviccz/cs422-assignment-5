@@ -1,0 +1,15 @@
+#cloud-config
+hostname: n@NODE@
+manage_etc_hosts: true
+timezone: America/Indiana/Indianapolis
+users:
+  - name: kovacevic
+    groups: [adm, sudo]
+    shell: /bin/bash
+    lock_passwd: true
+    sudo: 'ALL=(ALL) NOPASSWD:ALL'
+    ssh_authorized_keys:
+      - @PUBLIC_KEY@
+ssh_pwauth: false
+runcmd:
+  - [systemctl, enable, --now, ssh.service]

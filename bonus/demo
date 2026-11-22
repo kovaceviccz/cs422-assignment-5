@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() { printf 'Usage: ./bonus/demo [full]\n'; }
+
+if (( $# > 1 )); then usage >&2; exit 2; fi
+folder=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+case ${1:-} in
+  '')
+    mode=demo
+    if [[ $(LC_ALL=C nmcli radio wifi) == enabled ]]; then mode=preview; fi
+    ;;
+  full) mode=full ;;
+  -h|--help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+exec "$folder/pi-setup/run-physical.sh" "$mode"
